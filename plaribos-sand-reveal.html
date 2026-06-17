@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>PLARIBOS Sand Reveal</title>
+    <style>
+    html,
+    body {
+      margin: 0;
+      height: 100%;
+      background: black;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Arial Black", sans-serif;
+    }
+
+    /* Container */
+    .scene {
+      position: relative;
+      width: 800px;
+      height: 200px;
+    }
+
+    /* Text mask */
+    .text {
+      position: absolute;
+      inset: 0;
+      font-size: 120px;
+      letter-spacing: 6px;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      /* Sand mask */
+      -webkit-mask-image: radial-gradient(circle, black 55%, transparent 60%);
+      mask-image: radial-gradient(circle, black 55%, transparent 60%);
+    }
+
+    /* Grain overlay */
+    .grain {
+      position: absolute;
+      inset: 0;
+      background: repeating-radial-gradient(
+        circle,
+        rgba(255, 255, 255, 0.25) 0 1px,
+        transparent 1px 4px
+      );
+      filter: blur(0.6px);
+      animation: shimmer 2.5s infinite alternate;
+      mix-blend-mode: screen;
+    }
+
+    /* Entry animation */
+    .reveal {
+      animation: assemble 2.2s ease-out forwards;
+    }
+
+    /* Subtle motion */
+    @keyframes shimmer {
+      0% {
+        opacity: 0.7;
+      }
+      100% {
+        opacity: 1;
+      }
+    }
+
+    @keyframes assemble {
+      0% {
+        transform: scale(1.1);
+        filter: blur(12px);
+        opacity: 0;
+      }
+      60% {
+        opacity: 1;
+      }
+      100% {
+        transform: scale(1);
+        filter: blur(0);
+      }
+    }
+    </style>
+  </head>
+  <body>
+    <div class="scene">
+      <div class="text reveal">YASNA</div>
+      <div class="grain"></div>
+    </div>
+  </body>
+</html>
